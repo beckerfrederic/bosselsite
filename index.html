@@ -472,8 +472,13 @@ function showForm(kind) {
       <label for="guestName">Gast mitbringen (optional, maximal einer)</label>
       <input id="guestName" name="guestName" placeholder="Name des Gastes">
       <p class="muted" style="margin-top:8px;font-size:.93rem">Dein Gast wird verlost. Wird er gezogen, erhältst du einen Code zum Weitergeben. Der Gast wählt dann seine Verpflegung und zahlt selbst.</p>
+      <div class="muted" style="margin-top:12px;font-size:.93rem;padding:12px 14px;border-radius:12px;background:#fbfbf8;border:1px solid var(--line)">
+        <strong style="color:var(--ink)">Was ist ein Gast?</strong><br>
+        Ein Gast ist jemand, der noch nie beim Boßeln dabei war. Wer schon einmal dabei war, meldet sich ganz normal in der offenen Anmeldung an.<br><br>
+        Erstmalige Teilnehmer kommen als Gast mit. Das geht auf zwei Wegen: über einen Teilnehmer, der sie mitbringt, oder direkt über den Veranstalter. Dafür melde dich persönlich bei Freddy.
+      </div>
 
-      <div class="check"><input type="checkbox" id="rules"><label for="rules">Ich habe die Anmelderegeln gelesen: Zahlung innerhalb von 2 Tagen, Erstattung bis zum Stichtag ${escapeHtml(germanDate(status.stichtag))}, danach Nachrückverfahren. *</label></div>
+      <div class="check"><input type="checkbox" id="rules"><label for="rules">Ich habe die Anmelderegeln gelesen: Zahlung innerhalb von 3 Tagen, Erstattung bis zum Stichtag ${escapeHtml(germanDate(status.stichtag))}, danach Nachrückverfahren. *</label></div>
       <div class="actions">
         <button type="submit" class="primary" id="submit">Verbindlich anmelden</button>
         <button type="button" class="ghost" id="back">Abbrechen</button>
@@ -551,7 +556,7 @@ function showConfirm(data, res) {
 function showGuestCode() {
   view.innerHTML = `
     <h2>Gast-Anmeldung</h2>
-    <p class="muted">Gib den Gast-Code ein, den du von deinem Gastgeber erhalten hast.</p>
+    <p class="muted">Gib den Gast-Code ein, den du von deinem Gastgeber oder vom Veranstalter erhalten hast.</p>
     <label for="gc">Gast-Code</label>
     <input id="gc" autocomplete="off" placeholder="GAST-XXXXXX" style="text-transform:uppercase">
     <div class="actions"><button class="primary" id="gcBtn">Weiter</button><button class="ghost" id="back">Zurück</button></div>
@@ -603,7 +608,7 @@ function showGuestForm(code, g) {
         ${mealCards('gMeal')}
       </fieldset>
 
-      <div class="check"><input type="checkbox" id="grules"><label for="grules">Ich habe die Anmelderegeln gelesen: Zahlung innerhalb von 2 Tagen, Erstattung bis zum Stichtag, danach Nachrückverfahren. *</label></div>
+      <div class="check"><input type="checkbox" id="grules"><label for="grules">Ich habe die Anmelderegeln gelesen: Zahlung innerhalb von 3 Tagen, Erstattung bis zum Stichtag, danach Nachrückverfahren. *</label></div>
       <div class="actions">
         <button type="submit" class="primary" id="gsubmit">Verbindlich anmelden</button>
         <button type="button" class="ghost" id="gback">Abbrechen</button>
@@ -648,7 +653,7 @@ function showGuestConfirm(data, res) {
     <p class="muted" style="margin-top:6px">Danke, ${escapeHtml(data.name)}. Deine Gastanmeldung ist eingegangen.</p>
     <div class="summary">
       <div><span>Verpflegung</span><strong>${escapeHtml(m ? m.label : '')}</strong></div>
-      <div><span>Gebühr</span><strong>${m ? eur(m.price) : ''} innerhalb von 2 Tagen</strong></div>
+      <div><span>Gebühr</span><strong>${m ? eur(m.price) : ''} innerhalb von 3 Tagen</strong></div>
     </div>
     <p class="muted" style="margin-top:18px">Die Zahlungsdaten erhältst du zusätzlich per E-Mail an ${escapeHtml(data.email)}.</p>
     <div class="actions"><button class="ghost" id="home">Zur Startseite</button></div>`;
