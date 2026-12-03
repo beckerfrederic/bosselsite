@@ -421,7 +421,7 @@ function showHome() {
       ${status.phase === 'stamm' ? '<button class="primary" id="goStamm">Ich habe einen Einladungscode</button>' : ''}
       ${status.phase === 'offen' ? '<button class="primary" id="goReg">Jetzt anmelden</button>' : ''}
       <button class="ghost" id="goGuest">Ich habe einen Gast-Code</button>
-      <button class="ghost" id="goLookup">Status prüfen</button>
+      <button class="ghost" id="goLookup">Status prüfen / Rücktritt erklären</button>
     </div>`;
   const s = document.getElementById('goStamm'); if (s) s.onclick = showStammCode;
   const r = document.getElementById('goReg'); if (r) r.onclick = () => showForm('Offen');
