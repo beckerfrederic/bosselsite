@@ -421,7 +421,7 @@ function showHome() {
       ${status.phase === 'stamm' ? '<button class="primary" id="goStamm">Ich habe einen Einladungscode</button>' : ''}
       ${status.phase === 'offen' ? '<button class="primary" id="goReg">Jetzt anmelden</button>' : ''}
       <button class="ghost" id="goGuest">Ich habe einen Gast-Code</button>
-      <button class="ghost" id="goLookup">Status prüfen / Rücktritt erklären</button>
+      <button class="ghost" id="goLookup">Status prüfen</button>
     </div>`;
   const s = document.getElementById('goStamm'); if (s) s.onclick = showStammCode;
   const r = document.getElementById('goReg'); if (r) r.onclick = () => showForm('Offen');
@@ -693,7 +693,7 @@ function showLookup() {
           ${r.guestName ? `<div><span>Gast</span><strong>${escapeHtml(r.guestName)} (${escapeHtml(guestLabels[r.guestState] || '')})</strong></div>` : ''}
         </div>
         ${r.guestCode && r.status !== 'abgemeldet' ? `<div class="code-box"><div class="label">Gast-Code</div><div class="code">${escapeHtml(r.guestCode)}</div><p>Für deinen Gast, sobald er gezogen wurde.</p></div>` : ''}
-        ${r.status !== 'abgemeldet' ? `<div class="actions"><button class="danger" id="wd">Rücktritt erklären</button></div>` : ''}`;
+        ${r.status !== 'abgemeldet' ? `<p class="muted" style="margin-top:14px">Rücktritt mit Erstattung möglich bis ${escapeHtml(germanDate(r.stichtag || status.stichtag))}. Danach wird die Gebühr nicht erstattet.</p><div class="actions"><button class="danger" id="wd">Rücktritt erklären</button></div>` : ''}`;
       if (r.referenz && r.gebuehr && (r.status === 'bestaetigt' || r.status === 'nachruecker' || (r.status === 'angemeldet' && r.art !== 'Offen'))) {
         const zweck = (r.referenz + ' ' + r.name).slice(0, 140);
         res.querySelector('.summary').insertAdjacentHTML('afterend', paymentBox(r.gebuehr, zweck));
